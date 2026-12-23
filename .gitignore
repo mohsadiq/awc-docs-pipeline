@@ -23,7 +23,7 @@ dist/
 htmlcov/
 
 # Index / local stores
-.chroma/
+.chroma*/
 *.sqlite
 *.sqlite3
 

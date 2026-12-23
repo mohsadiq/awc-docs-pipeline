@@ -7,6 +7,8 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "chromadb==1.5.9",  # must match the agent, which reads the same files
+    "ollama>=0.6.5",
     "pymupdf>=2.3",
     "python-frontmatter>=1.3.0",
 ]
