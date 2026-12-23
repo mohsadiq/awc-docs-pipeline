@@ -1,0 +1,201 @@
+[
+  {
+    "id": "POL-003-000",
+    "text": "Product Warranty Policy\n\n# Product Warranty Policy\n\nAWC warrants that products we sell are free from defects in materials and workmanship under normal use, for the period shown below, starting on the original delivery date.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "",
+      "chunk_index": 0
+    }
+  },
+  {
+    "id": "POL-003-001",
+    "text": "Product Warranty Policy > 1. Coverage periods\n\n| Product | Coverage |\n|---|---|\n| Frames (Mountain, Road, Touring) | **Lifetime** for the original owner |\n| Forks (rigid and suspension) | 3 years |\n| Complete bikes – paint and finish | 2 years |\n| Wheels and rims | 2 years |\n| Drivetrain (cranksets, derailleurs, chains, bottom brackets, pedals) | 1 year |\n| Brakes and levers | 1 year |\n| Handlebars, stems, saddles, seatposts | 2 years |\n| Lights and electronics | 1 year |\n| Helmets | 1 year against manufacturing defects (replace every 3–5 years regardless) |\n| Clothing | 90 days (seams, zippers, chamois, fabric defects) |\n| Locks, racks, pumps, bottles, panniers | 1 year |\n| Tires and tubes | 30 days against manufacturing defects only |",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "1. Coverage periods",
+      "chunk_index": 1
+    }
+  },
+  {
+    "id": "POL-003-002",
+    "text": "Product Warranty Policy > 2. What is covered\n\n- Cracks, breaks and failures of frames or forks that are not caused by an accident.\n- Manufacturing flaws in paint, welds, bearings and moving parts.\n- Seam and zipper failure in clothing within the coverage period.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "2. What is covered",
+      "chunk_index": 2
+    }
+  },
+  {
+    "id": "POL-003-003",
+    "text": "Product Warranty Policy > 3. What is not covered\n\n- Normal wear: chains, cassettes, brake pads, tires, grips, bar tape, cables, chain rings after normal use.\n- Damage from crashes, collisions, misuse, racing, jumping/stunt use on non-rated bikes, or commercial use (rental fleets, delivery) unless the bike is sold as a commercial model.\n- Improper assembly or maintenance by someone other than an authorised AWC service partner.\n- Corrosion from road salt or sea water where care guidelines were not followed (see PRD-001, PRD-002).\n- Modifications, including non-approved parts, motor kits, or repainting.\n- Cosmetic damage that does not affect function (scratches, fading, sun damage).\n- Theft, loss, or fire.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "3. What is not covered",
+      "chunk_index": 3
+    }
+  },
+  {
+    "id": "POL-003-004",
+    "text": "Product Warranty Policy > 4. Weight and use limits\n\n| Bike type | Maximum combined rider + cargo weight |\n|---|---|\n| Road bikes | 275 lb (125 kg) |\n| Mountain bikes | 300 lb (136 kg) |\n| Touring bikes | 330 lb (150 kg) with approved racks and panniers |\n\nExceeding these limits voids frame and fork warranties.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "4. Weight and use limits",
+      "chunk_index": 4
+    }
+  },
+  {
+    "id": "POL-003-005",
+    "text": "Product Warranty Policy > 5. How to make a claim\n\n1. Contact Warranty Support at warranty@awc.example.com or 1-800-555-0163 with your order number.\n2. Provide photos of the defect and a short description of how the product was used.\n3. We will tell you within **3 business days** whether the claim is accepted, needs inspection, or is denied.\n4. For frames and forks, you may be asked to send the part for inspection at AWC's expense.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "5. How to make a claim",
+      "chunk_index": 5
+    }
+  },
+  {
+    "id": "POL-003-006",
+    "text": "Product Warranty Policy > 6. Remedies\n\nAWC will choose, at its discretion, to **repair, replace, or refund**:\n\n- **Repair** is the first option when it fully restores the product.\n- **Replacement** uses the same or equivalent model. If the model is discontinued, we replace with the closest current model. If the replacement costs more, a pro-rated upgrade charge may be offered.\n- **Refund** is at the price paid, less any discount-related adjustments, if repair and replacement are not possible.\n- Warranty service does not extend the original warranty period. A replacement is covered for the remainder of the original period, or 90 days, whichever is longer.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "6. Remedies",
+      "chunk_index": 6
+    }
+  },
+  {
+    "id": "POL-003-007",
+    "text": "Product Warranty Policy > 7. Transferability\n\nFrame and fork lifetime warranty is for the **original owner only** and requires proof of purchase. Other warranties transfer to the next owner for the remaining period if the sales receipt is provided.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "7. Transferability",
+      "chunk_index": 7
+    }
+  },
+  {
+    "id": "POL-003-008",
+    "text": "Product Warranty Policy > 8. Crash replacement programme\n\nWithin the first 2 years, AWC offers 30% off a replacement frame or fork of the same model (list price) after an accident. Limit one use per product. Not combinable with other promotions.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "8. Crash replacement programme",
+      "chunk_index": 8
+    }
+  },
+  {
+    "id": "POL-003-009",
+    "text": "Product Warranty Policy > 9. Relationship to returns\n\nDefective items within the return window can be returned under the Returns Policy (POL-001). After the return window closes, the warranty applies. Local consumer protection laws are not limited by this policy.",
+    "metadata": {
+      "doc_id": "POL-003",
+      "title": "Product Warranty Policy",
+      "doc_type": "policy",
+      "company": "Adventure Works Cycles",
+      "effective_date": "2025-01-01",
+      "version": 2.4,
+      "applies_to": "Bikes, Components, Clothing, Accessories",
+      "source": "warranty-policy.md",
+      "section": "9. Relationship to returns",
+      "chunk_index": 9
+    }
+  },
+  {
+    "id": "CAT-2025-000",
+    "text": "2025 Product Catalog\n\nADVENTURE WORKS CYCLES\n\n2025 Product Catalog\nHighlights from the Bikes, Components, Clothing and Accessories ranges\n\nDocument CAT-2025 · Spring 2025 edition",
+    "metadata": {
+      "doc_id": "CAT-2025",
+      "title": "2025 Product Catalog",
+      "doc_type": "catalog",
+      "source": "product-catalog-2025.pdf",
+      "page": 1,
+      "section": "",
+      "chunk_index": 0
+    }
+  },
+  {
+    "id": "CAT-2025-001",
+    "text": "2025 Product Catalog\n\nBikes\n\nPrices are suggested list prices in USD before discounts and tax. Final prices are shown at checkout.\n\n|Model|Type|Frame|Gears|Weight|List price|\n|---|---|---|---|---|---|\n|Mountain-200 Black|Mountain|Aluminium, full-suspension|20|25.4 lb|$2,294|\n|Mountain-400-W Silver|Mountain|Aluminium, hardtail, women's<br>fit|18|28.1 lb|$769|\n|Road-150 Red|Road|Carbon-fibre|22|16.2 lb|$3,578|\n|Road-450 Red|Road|Aluminium|20|19.6 lb|$1,457|\n|Road-750 Black|Road|Aluminium, endurance|18|21.0 lb|$539|\n|Touring-1000 Blue|Touring|Chromoly steel|27|30.2 lb|$2,384|\n|Touring-3000 Yellow|Touring|Chromoly steel|21|32.0 lb|$742|\n\nWhich bike is right for me? Choose a Road bike for speed and fitness on pavement, a Mountain bike for trails\nand rough surfaces, and a Touring bike for commuting or loaded multi-day trips with racks and panniers.\n\nComponents\n\n|Item|Description|List price|\n|---|---|---|\n|HL Mountain Frame|Hand-built butted aluminium, 4 sizes|$1,350|\n|ML Road Wheel|Alloy rim, 700c, 32 spoke|$245|\n|LL Crankset|Triple chainring, 170 mm|$175|\n|Front Derailleur|Braze-on, 3-speed|$92|\n|Hydraulic Disc Brake Set|Pair, includes rotors 160 mm|$185|",
+    "metadata": {
+      "doc_id": "CAT-2025",
+      "title": "2025 Product Catalog",
+      "doc_type": "catalog",
+      "source": "product-catalog-2025.pdf",
+      "page": 2,
+      "section": "",
+      "chunk_index": 1
+    }
+  },
+  {
+    "id": "CAT-2025-002",
+    "text": "2025 Product Catalog\n\nClothing\n\n|Item|Features|Sizes|List price|\n|---|---|---|---|\n|Long-Sleeve Logo Jersey|Moisture-wicking polyester, 3 rear pockets|S-XL|$49.99|\n|Men's Bib-Shorts|Seamless chamois pad, silicone grippers|S-XL|$89.99|\n|Women's Mountain Shorts|Loose fit, zip pocket, padded liner|S-L|$69.99|\n|Classic Vest|Windproof front, breathable back|S-XL|$63.50|\n|Full-Finger Gloves|Padded palm, touch-screen tips|S-XL|$37.99|\n|Racing Socks|Merino blend, reinforced heel|S-L|$8.99|\n\n|Item|Features|List price|\n|---|---|---|\n|Sport-100 Helmet (Red/Blue/Black)|In-mould construction, 18 vents, adjustable fit|$34.99|\n|Front Light, USB|800 lumens, 3 modes, up to 20 h flash mode|$44.99|\n|Cable Lock|1.8 m braided steel, 4-digit combination|$29.95|\n|Hydration Pack, 70 oz|Insulated reservoir, bite valve|$54.99|\n|Touring Panniers (pair)|Waterproof roll-top, 26 L each|$125.00|\n|Floor Pump with Gauge|160 psi max, dual-head|$34.99|\n|Patch Kit / 8 Patches|Self-adhesive, includes tire levers|$2.29|\n\nBundle and save: buy any bike with a helmet and a lock and get 10% off, applied automatically in the cart. See\nthe Discount and Pricing Policy (POL-002) for full promotion rules.",
+    "metadata": {
+      "doc_id": "CAT-2025",
+      "title": "2025 Product Catalog",
+      "doc_type": "catalog",
+      "source": "product-catalog-2025.pdf",
+      "page": 3,
+      "section": "",
+      "chunk_index": 2
+    }
+  }
+]

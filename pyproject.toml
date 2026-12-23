@@ -6,7 +6,10 @@ authors = [
     { name = "Sadiq Hosainy", email = "moh.sadiq22@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pymupdf>=2.3",
+    "python-frontmatter>=1.3.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.10.6,<0.11.0"]
@@ -17,9 +20,7 @@ data = [
     "reportlab>=5.1.3",
 ]
 dev = [
-    "pymupdf>=2.3",
     "pytest>=9.2.0",
-    "python-frontmatter>=1.3.0",
     "ruff>=0.17.8",
 ]
 
