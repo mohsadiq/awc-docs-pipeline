@@ -1,0 +1,20 @@
+name: Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Four runs on a copy of the data
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: Run the demo
+        run: uv run python scripts/demo.py --summary "$GITHUB_STEP_SUMMARY"
