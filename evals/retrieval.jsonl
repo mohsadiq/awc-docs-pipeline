@@ -1,0 +1,12 @@
+{"question": "What's the return window for a helmet?", "expected": ["POL-001", "FAQ-001"]}
+{"question": "How often should I replace my chain?", "expected": ["PRD-001"]}
+{"question": "How should I wash my cycling jersey?", "expected": ["PRD-002"]}
+{"question": "What does the warranty cover on frames?", "expected": ["POL-003", "FAQ-001", "MAN-001"]}
+{"question": "Who pays return shipping if I change my mind about a jersey?", "expected": ["POL-001", "FAQ-001"]}
+{"question": "How much does a Standard Tune-Up cost at a service center?", "expected": ["SVC-2025"]}
+{"question": "What tire pressure should I run on a road bike?", "expected": ["PRD-001", "MAN-001"]}
+{"question": "How much does it cost to ship a bike within the continental US?", "expected": ["POL-004"]}
+{"question": "What volume discount applies when buying 10 of the same product?", "expected": ["POL-002", "WHL-001"]}
+{"question": "What is the maximum rider weight for a touring bike?", "expected": ["POL-003", "MAN-001"]}
+{"question": "What is the minimum first order for wholesale partners?", "expected": ["WHL-001"]}
+{"question": "I received my helmet on December 10. How long do I have to return it?", "expected": ["POL-001", "FAQ-001"]}
