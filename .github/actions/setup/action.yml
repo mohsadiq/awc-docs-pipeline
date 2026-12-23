@@ -1,0 +1,26 @@
+name: Set up the pipeline
+description: Install the pipeline, Ollama and the embedding model
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v7
+      with:
+        version: "0.10.6"
+        enable-cache: true
+
+    - name: Install dependencies
+      shell: bash
+      run: uv sync --frozen
+
+    - name: Install Ollama
+      shell: bash
+      env:
+        OLLAMA_VERSION: "0.40.22"
+      run: curl -fsSL https://ollama.com/install.sh | sh
+
+    - name: Download the embedding model
+      shell: bash
+      run: |
+        curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version
+        ollama pull nomic-embed-text

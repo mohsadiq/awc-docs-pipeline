@@ -1,0 +1,58 @@
+name: Update index
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "evals/retrieval.jsonl"]
+  schedule:
+    - cron: "0 3 * * *" # every night at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time, and never cancel one halfway. GitHub keeps only the newest waiting run,
+# which is enough because every run scans the whole data folder.
+concurrency:
+  group: update-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update index
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The latest commit, not the one that triggered the run, which may have waited or be a re-run.
+          ref: ${{ github.ref }}
+
+      - uses: ./.github/actions/setup
+
+      # The manifest is inside the index folder, so both are restored and saved together.
+      - name: Restore the last published index
+        uses: actions/cache/restore@v6
+        with:
+          path: .chroma
+          key: index-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: index-
+
+      - name: Run the pipeline
+        id: pipeline
+        run: uv run awc-docs-pipeline
+
+      - name: Post the report
+        id: report
+        if: ${{ !cancelled() && steps.pipeline.outcome != 'skipped' }}
+        run: |
+          cat reports/*.md >> "$GITHUB_STEP_SUMMARY"
+          echo "outcome=$(jq -r .outcome reports/*.json)" >> "$GITHUB_OUTPUT"
+
+      # Cache entries can't be overwritten, so each published index gets its own key.
+      - name: Save the published index
+        if: ${{ steps.report.outputs.outcome == 'published' }}
+        uses: actions/cache/save@v6
+        with:
+          path: .chroma
+          key: index-${{ github.run_id }}-${{ github.run_attempt }}
