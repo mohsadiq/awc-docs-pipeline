@@ -11,6 +11,7 @@ class Config(BaseSettings):
 
     data_dir: Path = Path("data")
     chroma_dir: Path = Path(".chroma")
+    reports_dir: Path = Path("reports")
 
     ollama_base_url: str = "http://localhost:11434"
     embedding_model: str = "nomic-embed-text"

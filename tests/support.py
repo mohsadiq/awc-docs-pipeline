@@ -1,5 +1,6 @@
 """Helpers shared by the index and pipeline tests."""
 
+import json
 import re
 import shutil
 import zlib
@@ -11,6 +12,13 @@ from awc_docs_pipeline.index import COLLECTION, StagedIndex, build_staged_index,
 from awc_docs_pipeline.manifest import IndexSettings
 
 SETTINGS = IndexSettings()
+
+REFUNDS = {"question": "refunds", "expected": ["POL-001"]}
+RATES = {"question": "rates", "expected": ["POL-404", "POL-002"]}
+
+
+def write_questions(path: Path, *rows: dict) -> None:
+    path.write_text("\n".join(json.dumps(r) for r in rows))
 
 
 class FakeEmbedder:

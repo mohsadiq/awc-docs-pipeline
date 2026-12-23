@@ -12,9 +12,14 @@ def publish(staging: Path, index_dir: Path) -> None:
     previous = previous_dir(index_dir)
     if index_dir.exists():
         index_dir.rename(previous)
-    staging.rename(index_dir)
-    if previous.exists():
-        shutil.rmtree(previous)
+    try:
+        staging.rename(index_dir)
+    except OSError:
+        if previous.exists():
+            previous.rename(index_dir)
+        raise
+    # The new index is live, so a failed cleanup isn't a failed run. The next run tries again.
+    shutil.rmtree(previous, ignore_errors=True)
 
 
 def recover_interrupted_swap(index_dir: Path) -> bool:

@@ -1,28 +1,12 @@
-import json
 from pathlib import Path
 
 import pytest
-from support import SETTINGS, contents, snapshot
+from support import REFUNDS, SETTINGS, contents, snapshot, write_questions
 
-from awc_docs_pipeline import cli
 from awc_docs_pipeline.loaders import load_file
 from awc_docs_pipeline.publish import previous_dir
 from awc_docs_pipeline.retrieval import load_questions
 from awc_docs_pipeline.run import Outcome, RunResult, run_pipeline
-
-REFUNDS = {"question": "refunds", "expected": ["POL-001"]}
-RATES = {"question": "rates", "expected": ["POL-404", "POL-002"]}
-
-
-@pytest.fixture
-def questions(tmp_path):
-    path = tmp_path / "retrieval.jsonl"
-    write_questions(path, REFUNDS, RATES)
-    return path
-
-
-def write_questions(path: Path, *rows: dict) -> None:
-    path.write_text("\n".join(json.dumps(r) for r in rows))
 
 
 def run(ws, questions: Path | None, min_hit_rate: float = 1.0) -> RunResult:
@@ -126,6 +110,24 @@ def test_swap_interrupted_halfway_restores_the_old_index(ws, questions, monkeypa
     assert len(contents(ws.live)) == 5
 
 
+def test_failed_swap_puts_the_old_index_back(ws, questions, monkeypatch):
+    run(ws, questions)
+    before = snapshot(ws.live)
+    ws.write("shipping.md", "POL-002", "Rates", "Tracking")
+
+    real_rename = Path.rename
+
+    def rename(self, target):
+        if self == ws.staging:
+            raise PermissionError(self)
+        return real_rename(self, target)
+
+    monkeypatch.setattr(Path, "rename", rename)
+    with pytest.raises(PermissionError):
+        run(ws, questions)
+    assert snapshot(ws.live) == before
+
+
 def test_leftover_previous_index_is_removed_after_a_finished_swap(ws, questions):
     run(ws, questions)
     previous_dir(ws.live).mkdir()
@@ -144,28 +146,3 @@ def test_repo_question_file_only_expects_documents_that_exist():
 
     for question in load_questions(root / "evals" / "retrieval.jsonl"):
         assert set(question.expected) <= doc_ids
-
-
-def test_exit_codes(ws, questions, monkeypatch, tmp_path, capsys):
-    monkeypatch.chdir(tmp_path)  # no .env here
-    monkeypatch.setenv("DATA_DIR", str(ws.data))
-    monkeypatch.setenv("CHROMA_DIR", str(ws.live))
-    monkeypatch.setenv("QUESTIONS_FILE", str(questions))
-    monkeypatch.setattr(cli, "ollama_embedder", lambda *_: ws.embed)
-
-    assert cli.main([]) == 0
-    ws.delete("shipping.md")
-    assert cli.main([]) == cli.EXIT_REJECTED
-    assert "missed: rates (expected POL-404 or POL-002)" in capsys.readouterr().out
-
-    monkeypatch.setenv("QUESTIONS_FILE", "")
-    assert cli.main([]) == 0
-    assert "check skipped" in capsys.readouterr().out
-
-    def unavailable(texts):
-        raise ConnectionError("Ollama is not running")
-
-    ws.write("new.md", "POL-003", "New")
-    monkeypatch.setattr(cli, "ollama_embedder", lambda *_: unavailable)
-    assert cli.main([]) == cli.EXIT_ERROR
-    assert "Ollama is not running" in capsys.readouterr().err

@@ -27,6 +27,9 @@ htmlcov/
 *.sqlite
 *.sqlite3
 
+# Run reports
+reports/
+
 # Logs
 *.log
 
