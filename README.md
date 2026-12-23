@@ -114,7 +114,3 @@ This writes the index to `.chroma/` and a JSON and Markdown report to `reports/`
 - **No OCR.** Scanned PDFs are quarantined as `no_text`, unless they have some real text, such as a footer.
 - **The PDF footer format is specific to these documents.** Other PDFs need a change in [loaders.py](src/awc_docs_pipeline/loaders.py).
 - **The index on GitHub is only cached.** If the cache expires, the next run rebuilds it from scratch and says so.
-
-## What's next
-
-Switch the agent over to this index and remove its own ingest code, after confirming that its evals score the same on both.
