@@ -7,6 +7,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Self
 
+from awc_docs_pipeline.chunking import MAX_CHARS
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS files (
     path TEXT PRIMARY KEY,
@@ -43,7 +45,7 @@ class IndexSettings:
     """Settings that affect every chunk or vector. Changing one makes the whole index outdated."""
 
     embedding_model: str = "nomic-embed-text"
-    max_chars: int = 1500
+    max_chars: int = MAX_CHARS
 
 
 class Manifest:
