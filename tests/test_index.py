@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 from support import SETTINGS, FakeEmbedder, contents, snapshot
 
-from awc_docs_pipeline.index import MANIFEST_NAME, build_staged_index
+from awc_docs_pipeline.index import MANIFEST_NAME, DamagedIndexError, build_staged_index
 from awc_docs_pipeline.manifest import Manifest, Status
 
 
@@ -140,3 +140,12 @@ def test_index_without_a_manifest_is_rebuilt_from_scratch(ws):
     assert not any(i.startswith("POL-002") for i in contents(ws.staging))
     with Manifest(ws.staging / MANIFEST_NAME) as manifest:
         assert [r.status for r in manifest.files().values()] == [Status.INDEXED]
+
+
+def test_missing_chroma_files_are_an_error_not_an_empty_index(ws):
+    ws.build_and_publish()
+    (ws.live / "chroma.sqlite3").unlink()
+    ws.write("new.md", "POL-003", "New")
+
+    with pytest.raises(DamagedIndexError, match="0 chunks but its manifest lists 4"):
+        ws.build()

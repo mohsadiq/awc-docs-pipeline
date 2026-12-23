@@ -18,12 +18,17 @@ MANIFEST_NAME = "manifest.sqlite"
 BATCH_SIZE = 64
 
 
+class DamagedIndexError(RuntimeError):
+    pass
+
+
 @dataclass(frozen=True)
 class StagedIndex:
     path: Path
     changes: Changes
     processed: list[ProcessedFile]
     chunks_embedded: int
+    from_scratch: bool  # there was no live index to copy
 
 
 def staging_dir(index_dir: Path) -> Path:
@@ -70,7 +75,7 @@ def build_staged_index(
         manifest.save_settings(settings)
         manifest.save_questions_sha256(questions_sha256)
 
-    return StagedIndex(staging, changes, processed, embedded)
+    return StagedIndex(staging, changes, processed, embedded, from_scratch=not has_live_index)
 
 
 def _update_chunks(
@@ -86,6 +91,15 @@ def _update_chunks(
 
     with chromadb.PersistentClient(path=str(staging)) as client:
         collection = client.get_or_create_collection(COLLECTION, embedding_function=None)
+        known = manifest.files()
+
+        # Chroma creates an empty index if its files are missing, which would lose every document.
+        expected = len(_chunk_ids(list(known.values())))
+        if collection.count() != expected:
+            raise DamagedIndexError(
+                f"The index has {collection.count()} chunks but its manifest lists {expected}. "
+                "Delete the index folder to rebuild it."
+            )
 
         if not manifest.settings_match(settings):
             # Start again: vectors from two models can't be mixed, or even differ in size.
@@ -95,7 +109,6 @@ def _update_chunks(
             collection = client.create_collection(COLLECTION, embedding_function=None)
         else:
             # Delete before adding, because one file can take over another's doc_id.
-            known = manifest.files()
             replaced = [
                 known[f.record.path] for f in processed if f.chunks and f.record.path in known
             ]
