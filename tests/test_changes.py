@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from awc_docs_pipeline.changes import detect_changes, scan
-from awc_docs_pipeline.manifest import FileRecord, IndexSettings, Manifest, Status
+from awc_docs_pipeline.manifest import FileRecord, IndexSettings, Manifest, Reason, Status
 
 SETTINGS = IndexSettings()
 
@@ -95,7 +95,7 @@ def test_changed_settings_reprocess_every_file(data_dir, manifest, change):
 def test_unchanged_quarantined_file_is_not_retried(data_dir, manifest):
     record_all(data_dir, manifest)
     record = manifest.files()["pdfs/manual.pdf"]
-    manifest.save_file(replace(record, status=Status.QUARANTINED, reason="no_text"))
+    manifest.save_file(replace(record, status=Status.QUARANTINED, reason=Reason.NO_TEXT))
 
     assert detect_changes(data_dir, manifest, SETTINGS).to_process == []
 

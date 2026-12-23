@@ -38,8 +38,12 @@ def scan(data_dir: Path) -> list[ScannedFile]:
 
     files = []
     for path in (p for pattern in SOURCES for p in data_dir.glob(pattern) if p.is_file()):
-        with path.open("rb") as f:
-            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        try:
+            with path.open("rb") as f:
+                digest = hashlib.file_digest(f, "sha256").hexdigest()
+        except OSError:
+            # The quality check reports it as unreadable. Once it can be read, the hash changes.
+            digest = ""
         files.append(ScannedFile(path.relative_to(data_dir).as_posix(), digest))
     return sorted(files, key=lambda f: f.path)
 

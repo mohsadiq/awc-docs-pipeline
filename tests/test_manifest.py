@@ -1,10 +1,10 @@
-from awc_docs_pipeline.manifest import FileRecord, IndexSettings, Manifest, Status
+from awc_docs_pipeline.manifest import FileRecord, IndexSettings, Manifest, Reason, Status
 
 
 def test_manifest_survives_reopening(tmp_path):
     path = tmp_path / "manifest.sqlite"
     good = FileRecord("docs/returns.md", "aaa", Status.INDEXED, doc_id="POL-001", chunk_count=7)
-    bad = FileRecord("pdfs/scan.pdf", "bbb", Status.QUARANTINED, reason="no_text")
+    bad = FileRecord("pdfs/scan.pdf", "bbb", Status.QUARANTINED, reason=Reason.NO_TEXT)
     settings = IndexSettings(max_chars=800)
 
     with Manifest(path) as m:
