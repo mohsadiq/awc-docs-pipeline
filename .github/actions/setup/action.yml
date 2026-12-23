@@ -17,7 +17,11 @@ runs:
       shell: bash
       env:
         OLLAMA_VERSION: "0.40.22"
-      run: curl -fsSL https://ollama.com/install.sh | sh
+      # The installer doesn't start Ollama if the machine is still booting, so start it here.
+      run: |
+        curl -fsSL https://ollama.com/install.sh | sh
+        sudo systemctl daemon-reload
+        sudo systemctl start ollama
 
     - name: Download the embedding model
       shell: bash
