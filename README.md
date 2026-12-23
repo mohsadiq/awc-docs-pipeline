@@ -4,7 +4,7 @@
 
 Keeps a document search index up to date. It embeds only the files that changed, sets bad files aside instead of crashing, and publishes a new index only if search still finds the right documents.
 
-It builds the index for [awc-langgraph-agent](https://github.com/mohsadiq/awc-langgraph-agent), a customer-service agent for a fictional bike company. The agent still uses its own ingest today; switching it over is the next step.
+It builds the index for [awc-langgraph-agent](https://github.com/mohsadiq/awc-langgraph-agent), a customer-service agent for a fictional bike company. The agent only reads the index; its Docker setup runs this pipeline at every start.
 
 Built with Chroma, Ollama, PyMuPDF and SQLite. Runs fully locally.
 
@@ -23,7 +23,7 @@ Four runs in a row on the sample documents: 8 Markdown files and 9 PDFs, 5 of th
 
 Measured on an Apple M4 Pro with `nomic-embed-text`. The first run took 2.9 seconds and the second 0.01. To reproduce the table, run `uv run python scripts/demo.py`.
 
-The index matches the one the agent builds for itself: the same 90 chunks, with identical text, metadata and vectors.
+It replaced the agent's own ingest code after both were compared on the agent's documents. The 90 chunks had identical text, metadata and vectors, and the agent gave the same answer to all 20 document questions in its eval set, word for word.
 
 ### A bad file doesn't stop the run
 
