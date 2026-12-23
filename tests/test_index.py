@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 from support import SETTINGS, FakeEmbedder, contents, snapshot
 
-from awc_docs_pipeline.index import MANIFEST_NAME, DamagedIndexError, build_staged_index
+from awc_docs_pipeline.index import BATCH_SIZE, MANIFEST_NAME, DamagedIndexError, build_staged_index
 from awc_docs_pipeline.manifest import Manifest, Status
 
 
@@ -25,7 +25,7 @@ def test_nothing_changed_means_no_copy_and_no_embedding(ws):
     ws.build_and_publish()
 
     assert ws.build() is None
-    assert ws.embed.texts == []
+    assert ws.embed.calls == []
     assert not ws.staging.exists()
 
 
@@ -66,6 +66,9 @@ def test_update_gives_the_same_index_as_a_full_rebuild(ws, tmp_path, edit, embed
     assert snapshot(ws.live) == before
     rebuilt = build_staged_index(ws.data, tmp_path / "fresh", SETTINGS, FakeEmbedder())
     assert contents(ws.staging) == contents(rebuilt.path)
+
+    ws.publish()
+    assert ws.build() is None  # the manifest was updated too
 
 
 def test_broken_edit_keeps_the_last_good_chunks(ws):
@@ -127,6 +130,30 @@ def test_crash_leaves_the_live_index_alone_and_the_next_run_recovers(ws):
     assert staged.chunks_embedded == 1
     assert not (ws.staging / "leftover").exists()
     assert sorted(contents(ws.staging)) == ["POL-001-000", "POL-002-000"]
+
+
+def test_crash_between_batches_is_recovered_by_the_next_run(ws):
+    ws.build_and_publish()
+    before = snapshot(ws.live)
+    sections = [f"Topic {n}" for n in range(BATCH_SIZE + 1)]
+    ws.write("long.md", "POL-003", *sections)
+    calls = 0
+
+    def crash_on_second_batch(texts):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise ConnectionError("Ollama stopped")
+        return ws.embed(texts)
+
+    with pytest.raises(ConnectionError):
+        build_staged_index(ws.data, ws.live, SETTINGS, crash_on_second_batch)
+    assert len(contents(ws.staging)) == 4 + BATCH_SIZE  # the first batch was written
+    assert snapshot(ws.live) == before
+
+    assert ws.build_and_publish().chunks_embedded == BATCH_SIZE + 1
+    assert len(contents(ws.live)) == 4 + BATCH_SIZE + 1
+    assert ws.build() is None
 
 
 def test_index_without_a_manifest_is_rebuilt_from_scratch(ws):
