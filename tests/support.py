@@ -26,10 +26,14 @@ class FakeEmbedder:
 
     def __init__(self, size: int = 256) -> None:
         self.size = size
-        self.texts: list[str] = []
+        self.calls: list[list[str]] = []
+
+    @property
+    def texts(self) -> list[str]:
+        return [text for call in self.calls for text in call]
 
     def __call__(self, texts: list[str]) -> list[list[float]]:
-        self.texts += texts
+        self.calls.append(texts)
         return [self._vector(text) for text in texts]
 
     def _vector(self, text: str) -> list[float]:
@@ -57,7 +61,7 @@ class Workspace:
         (self.data / "docs" / name).unlink()
 
     def build(self, settings=SETTINGS, questions=None) -> StagedIndex | None:
-        self.embed.texts.clear()
+        self.embed.calls.clear()
         return build_staged_index(self.data, self.live, settings, self.embed, questions)
 
     def publish(self) -> None:

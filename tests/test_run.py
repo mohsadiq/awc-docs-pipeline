@@ -10,7 +10,7 @@ from awc_docs_pipeline.run import Outcome, RunResult, run_pipeline
 
 
 def run(ws, questions: Path | None, min_hit_rate: float = 1.0) -> RunResult:
-    ws.embed.texts.clear()
+    ws.embed.calls.clear()
     return run_pipeline(ws.data, ws.live, SETTINGS, ws.embed, questions, min_hit_rate)
 
 
@@ -22,7 +22,7 @@ def test_first_run_is_published_and_second_does_nothing(ws, questions):
     assert not ws.staging.exists()
 
     assert run(ws, questions).outcome is Outcome.UNCHANGED
-    assert ws.embed.texts == []
+    assert ws.embed.calls == []
 
 
 def test_failed_check_leaves_the_live_index_and_manifest_unchanged(ws, questions):
@@ -80,7 +80,42 @@ def test_bad_question_file_fails_before_embedding(ws, questions):
 
     with pytest.raises(ValueError, match="line 1"):
         run(ws, questions)
-    assert ws.embed.texts == []
+    assert ws.embed.calls == []
+
+
+def test_only_the_top_five_results_count(ws, questions):
+    # Each document has more filler than the last, so POL-101 ranks first and POL-106 sixth.
+    for rank in range(1, 7):
+        filler = " ".join(f"filler{rank}x{n}" for n in range(rank))
+        ws.write(f"rank{rank}.md", f"POL-10{rank}", f"cancellation {filler}")
+    fifth = {"question": "cancellation", "expected": ["POL-105"]}
+    sixth = {"question": "cancellation", "expected": ["POL-106"]}
+    write_questions(questions, fifth, sixth)
+
+    result = run(ws, questions)
+
+    [miss] = result.retrieval.misses
+    assert miss.question.expected == ["POL-106"]
+    assert miss.found == ["POL-101", "POL-102", "POL-103", "POL-104", "POL-105"]
+
+
+def test_crash_during_the_check_publishes_nothing(ws, questions):
+    run(ws, questions)
+    before = snapshot(ws.live)
+    ws.write("shipping.md", "POL-002", "Rates", "Tracking")
+
+    def crash_on_questions(texts):
+        if "rates" in texts:
+            raise ConnectionError("Ollama stopped")
+        return ws.embed(texts)
+
+    with pytest.raises(ConnectionError):
+        run_pipeline(ws.data, ws.live, SETTINGS, crash_on_questions, questions, 1.0)
+    assert snapshot(ws.live) == before
+
+    result = run(ws, questions)
+    assert result.outcome is Outcome.PUBLISHED
+    assert result.staged.chunks_embedded == 2
 
 
 def test_swap_interrupted_halfway_restores_the_old_index(ws, questions, monkeypatch):
