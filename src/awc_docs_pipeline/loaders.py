@@ -67,13 +67,17 @@ def _page_text(page: pymupdf.Page) -> str:
     return "\n\n".join(text for _, text in sorted(parts))
 
 
+class MissingDocIdError(ValueError):
+    pass
+
+
 def load_pdf(path: Path) -> list[RawDoc]:
     pages: list[RawDoc] = []
     with pymupdf.open(path) as pdf:
         first_page = pdf[0].get_text()
         match = FOOTER_RE.search(first_page)
         if not match:
-            raise ValueError(f"{path.name}: no doc_id footer found")
+            raise MissingDocIdError(f"{path.name}: no doc_id footer found")
         doc_id = match["doc_id"]
 
         for page in pdf:

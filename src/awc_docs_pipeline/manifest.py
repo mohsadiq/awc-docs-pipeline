@@ -27,17 +27,33 @@ CREATE TABLE IF NOT EXISTS meta (
 
 class Status(StrEnum):
     INDEXED = "indexed"
+    STALE = "stale"  # the latest edit is bad, so the last good version is still indexed
     QUARANTINED = "quarantined"
+
+
+class Reason(StrEnum):
+    UNREADABLE = "unreadable"
+    ENCRYPTED = "encrypted"
+    NO_TEXT = "no_text"
+    GARBLED_TEXT = "garbled_text"
+    MISSING_DOC_ID = "missing_doc_id"
+    DUPLICATE_DOC_ID = "duplicate_doc_id"
 
 
 @dataclass(frozen=True)
 class FileRecord:
+    """For a stale file, doc_id and chunk_count describe the version that is still indexed."""
+
     path: str  # relative to the data folder, with forward slashes
     sha256: str
     status: Status
     doc_id: str | None = None
-    reason: str | None = None
+    reason: Reason | None = None
     chunk_count: int = 0
+
+    @property
+    def is_searchable(self) -> bool:
+        return self.status is not Status.QUARANTINED
 
 
 @dataclass(frozen=True)
@@ -46,6 +62,11 @@ class IndexSettings:
 
     embedding_model: str = "nomic-embed-text"
     max_chars: int = MAX_CHARS
+
+
+def _to_record(row: sqlite3.Row) -> FileRecord:
+    reason = Reason(row["reason"]) if row["reason"] else None
+    return FileRecord(**{**row, "status": Status(row["status"]), "reason": reason})
 
 
 class Manifest:
@@ -65,7 +86,7 @@ class Manifest:
 
     def files(self) -> dict[str, FileRecord]:
         rows = self._db.execute("SELECT * FROM files ORDER BY path")
-        return {r["path"]: FileRecord(**{**r, "status": Status(r["status"])}) for r in rows}
+        return {r["path"]: _to_record(r) for r in rows}
 
     def save_file(self, record: FileRecord) -> None:
         with self._db:
