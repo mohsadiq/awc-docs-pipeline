@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from awc_docs_pipeline.loaders import Metadata, RawDoc
 
 MAX_CHARS = 1500
+# Raise this when a change here or in loaders.py alters the chunks, so every file is reprocessed.
+CHUNK_VERSION = 1
 PARAGRAPH_RE = re.compile(r"\n\s*\n")
 
 
@@ -17,6 +19,10 @@ class Chunk:
     id: str
     text: str
     metadata: Metadata
+
+
+def chunk_id(doc_id: str, index: int) -> str:
+    return f"{doc_id}-{index:03d}"
 
 
 def _split_sections(text: str) -> list[tuple[str, str]]:
@@ -59,7 +65,7 @@ def chunk_documents(docs: list[RawDoc], max_chars: int = MAX_CHARS) -> list[Chun
                 header = f"{title} > {section}" if section else title
                 chunks.append(
                     Chunk(
-                        id=f"{doc_id}-{n:03d}",
+                        id=chunk_id(doc_id, n),
                         text=f"{header}\n\n{piece}",
                         metadata={**doc.metadata, "section": section, "chunk_index": n},
                     )

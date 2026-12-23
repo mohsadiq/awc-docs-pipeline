@@ -7,7 +7,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Self
 
-from awc_docs_pipeline.chunking import MAX_CHARS
+from awc_docs_pipeline.chunking import CHUNK_VERSION, MAX_CHARS
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS files (
@@ -62,6 +62,7 @@ class IndexSettings:
 
     embedding_model: str = "nomic-embed-text"
     max_chars: int = MAX_CHARS
+    chunk_version: int = CHUNK_VERSION
 
 
 def _to_record(row: sqlite3.Row) -> FileRecord:
@@ -101,12 +102,23 @@ class Manifest:
             self._db.execute("DELETE FROM files WHERE path = ?", (path,))
 
     def settings_match(self, settings: IndexSettings) -> bool:
-        row = self._db.execute("SELECT value FROM meta WHERE key = 'index_settings'").fetchone()
-        return row is not None and json.loads(row["value"]) == asdict(settings)
+        saved = self._get_meta("index_settings")
+        return saved is not None and json.loads(saved) == asdict(settings)
 
     def save_settings(self, settings: IndexSettings) -> None:
+        self._set_meta("index_settings", json.dumps(asdict(settings)))
+
+    def questions_sha256(self) -> str | None:
+        """Hash of the retrieval questions the index was last checked with, if any."""
+        return self._get_meta("questions_sha256") or None
+
+    def save_questions_sha256(self, sha256: str | None) -> None:
+        self._set_meta("questions_sha256", sha256 or "")
+
+    def _get_meta(self, key: str) -> str | None:
+        row = self._db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+        return row["value"] if row else None
+
+    def _set_meta(self, key: str, value: str) -> None:
         with self._db:
-            self._db.execute(
-                "INSERT OR REPLACE INTO meta (key, value) VALUES ('index_settings', ?)",
-                (json.dumps(asdict(settings)),),
-            )
+            self._db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", (key, value))
