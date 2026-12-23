@@ -2,6 +2,7 @@
 name = "awc-docs-pipeline"
 version = "0.1.0"
 description = "Document ingestion pipeline that builds the search index for awc-langgraph-agent"
+readme = "README.md"
 authors = [
     { name = "Sadiq Hosainy", email = "moh.sadiq22@gmail.com" }
 ]
