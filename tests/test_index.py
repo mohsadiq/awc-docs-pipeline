@@ -1,84 +1,10 @@
-import hashlib
-import shutil
 from dataclasses import replace
-from pathlib import Path
 
-import chromadb
 import pytest
+from support import SETTINGS, FakeEmbedder, contents, snapshot
 
-from awc_docs_pipeline.index import (
-    COLLECTION,
-    MANIFEST_NAME,
-    StagedIndex,
-    build_staged_index,
-    staging_dir,
-)
-from awc_docs_pipeline.manifest import IndexSettings, Manifest, Status
-
-SETTINGS = IndexSettings()
-
-
-class FakeEmbedder:
-    def __init__(self, size: int = 8) -> None:
-        self.size = size
-        self.texts: list[str] = []
-
-    def __call__(self, texts: list[str]) -> list[list[float]]:
-        self.texts += texts
-        return [[b / 255 for b in hashlib.sha256(t.encode()).digest()[: self.size]] for t in texts]
-
-
-class Workspace:
-    def __init__(self, root: Path) -> None:
-        self.data = root / "data"
-        self.live = root / "index"
-        self.staging = staging_dir(self.live)
-        self.embed = FakeEmbedder()
-        (self.data / "docs").mkdir(parents=True)
-
-    def write(self, name: str, doc_id: str | None, *sections: str) -> None:
-        front_matter = f"---\ndoc_id: {doc_id}\n---\n" if doc_id else ""
-        body = "\n\n".join(f"## {s}\n\nText about {s}." for s in sections)
-        (self.data / "docs" / name).write_text(f"{front_matter}{body}\n")
-
-    def delete(self, name: str) -> None:
-        (self.data / "docs" / name).unlink()
-
-    def build(self, settings=SETTINGS, questions=None) -> StagedIndex | None:
-        self.embed.texts.clear()
-        return build_staged_index(self.data, self.live, settings, self.embed, questions)
-
-    def publish(self) -> None:
-        shutil.rmtree(self.live, ignore_errors=True)
-        self.staging.rename(self.live)
-
-    def build_and_publish(self, **kwargs) -> StagedIndex:
-        staged = self.build(**kwargs)
-        assert staged is not None
-        self.publish()
-        return staged
-
-
-@pytest.fixture
-def ws(tmp_path):
-    ws = Workspace(tmp_path / "work")
-    ws.write("returns.md", "POL-001", "Window", "Refunds", "Fees")
-    ws.write("shipping.md", "POL-002", "Rates")
-    return ws
-
-
-def contents(index: Path) -> dict[str, tuple]:
-    with chromadb.PersistentClient(path=str(index)) as client:
-        got = client.get_collection(COLLECTION, embedding_function=None).get(
-            include=["documents", "metadatas", "embeddings"]
-        )
-    vectors = [tuple(round(float(x), 5) for x in v) for v in got["embeddings"]]
-    rows = zip(got["documents"], got["metadatas"], vectors, strict=True)
-    return dict(zip(got["ids"], rows, strict=True))
-
-
-def snapshot(folder: Path) -> dict[str, bytes]:
-    return {str(p.relative_to(folder)): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+from awc_docs_pipeline.index import MANIFEST_NAME, build_staged_index
+from awc_docs_pipeline.manifest import Manifest, Status
 
 
 def test_first_build_only_writes_to_staging(ws):

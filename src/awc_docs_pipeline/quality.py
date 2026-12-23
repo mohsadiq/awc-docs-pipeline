@@ -87,9 +87,9 @@ def check_file(path: Path, max_chars: int) -> list[Chunk] | Reason:
         return _check_file(path, max_chars)
     except MissingDocIdError:
         return Reason.MISSING_DOC_ID
-    except Exception:
+    except Exception as error:
         # Parsers fail on bad input in many ways, and one bad file must not stop the run.
-        logger.warning("Could not read %s", path, exc_info=True)
+        logger.warning("Could not read %s: %s: %s", path, type(error).__name__, error)
         return Reason.UNREADABLE
 
 
