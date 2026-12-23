@@ -10,3 +10,9 @@
 {"question": "What is the maximum rider weight for a touring bike?", "expected": ["POL-003", "MAN-001"]}
 {"question": "What is the minimum first order for wholesale partners?", "expected": ["WHL-001"]}
 {"question": "I received my helmet on December 10. How long do I have to return it?", "expected": ["POL-001", "FAQ-001"]}
+{"question": "How do I stop mildew growing in my hydration pack?", "expected": ["PRD-003"]}
+{"question": "Which payment methods do you accept?", "expected": ["FAQ-001"]}
+{"question": "How long does a refund take once you have inspected my return?", "expected": ["POL-001"]}
+{"question": "Is there a discount on a replacement frame after a crash?", "expected": ["POL-003"]}
+{"question": "What torque should I tighten the pedals to?", "expected": ["MAN-001"]}
+{"question": "How many gears does the Road-150 Red have?", "expected": ["CAT-2025"]}
