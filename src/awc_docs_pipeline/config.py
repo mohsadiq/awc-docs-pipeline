@@ -18,8 +18,8 @@ class Config(BaseSettings):
 
     # Leave blank to publish without a retrieval check.
     questions_file: Path | None = Path("evals/retrieval.jsonl")
-    # The first measured baseline was 12/12, each with the right document in first place. Losing a
-    # document costs at most one question (92%), so anything lower would let that through.
+    # The measured baseline is 18/18, each with the right document in first place. Losing a document
+    # can cost as little as one question (94%), so a lower minimum could let that through.
     min_hit_rate: float = Field(default=1.0, ge=0, le=1)
 
     @field_validator("questions_file", mode="before")
