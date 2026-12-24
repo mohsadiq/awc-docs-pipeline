@@ -6,7 +6,7 @@ Keeps a document search index up to date. It embeds only the files that changed,
 
 It builds the index for [awc-langgraph-agent](https://github.com/mohsadiq/awc-langgraph-agent), a customer-service agent for a fictional bike company. The agent only reads the index; its Docker setup runs this pipeline at every start.
 
-Built with Chroma, Ollama, PyMuPDF and SQLite. Runs fully locally.
+Built with Chroma, Ollama, PyMuPDF and SQLite. Runs fully locally by default, or with OpenAI embeddings.
 
 ## Results
 
@@ -91,7 +91,7 @@ The manifest is a small SQLite file inside the index folder. It records each fil
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com).
+You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com), or an OpenAI API key instead of Ollama.
 
 ```bash
 ollama pull nomic-embed-text
@@ -101,10 +101,12 @@ uv run awc-docs-pipeline
 
 This writes the index to `.chroma/` and a JSON and Markdown report to `reports/`. To change a setting, copy [.env.example](.env.example) to `.env`.
 
+**Use OpenAI instead of Ollama:** turn on the OpenAI block in `.env` and add your key. The next run embeds every document again, because vectors from two models can't be mixed. The documents' text is sent to OpenAI.
+
 | Exit code | Meaning |
 |---|---|
 | 0 | Published, or nothing to do |
-| 1 | Error, such as Ollama not running or a damaged index |
+| 1 | Error, such as Ollama not running, a missing API key or a damaged index |
 | 3 | Rejected by the retrieval check |
 
 **Add a document:** put Markdown in `data/docs/` with a `doc_id` in its front matter, or a PDF in `data/pdfs/` with the footer `Adventure Works Cycles - <doc_id> - Synthetic` on its first page. Then add a question that only it can answer to [evals/retrieval.jsonl](evals/retrieval.jsonl), so the check notices if it goes missing.

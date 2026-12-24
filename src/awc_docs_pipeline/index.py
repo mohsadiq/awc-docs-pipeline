@@ -36,6 +36,15 @@ def staging_dir(index_dir: Path) -> Path:
     return index_dir.with_name(f"{index_dir.name}.staging")
 
 
+def index_embedding_model(index_dir: Path) -> str | None:
+    """The model an index was built with. Searching it with another one gives wrong results."""
+    path = index_dir / MANIFEST_NAME
+    if not path.is_file():
+        return None
+    with Manifest(path) as manifest:
+        return manifest.embedding_model()
+
+
 def build_staged_index(
     data_dir: Path,
     index_dir: Path,
