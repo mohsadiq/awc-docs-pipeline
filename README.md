@@ -115,7 +115,7 @@ This writes the index to `.chroma/` and a JSON and Markdown report to `reports/`
 
 ### On GitHub
 
-- [Update index](.github/workflows/update-index.yml) runs when documents or questions change on `main`, every night, and on demand. It keeps the published index in the Actions cache and posts the report to the job summary.
+- [Update index](.github/workflows/update-index.yml) runs when documents or questions change on `main`, and on demand. It keeps the published index in the Actions cache and posts the report to the job summary.
 - [Demo](.github/workflows/demo.yml) does the four runs above on demand, and fails if any of them ends differently.
 
 Both use OpenAI's `text-embedding-3-small`, so they need an `OPENAI_API_KEY` repository secret.
