@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
     paths: ["data/**", "evals/retrieval.jsonl"]
-  schedule:
-    - cron: "0 3 * * *" # every night at 03:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -40,6 +38,10 @@ jobs:
 
       - name: Run the pipeline
         id: pipeline
+        env:
+          EMBEDDING_PROVIDER: openai
+          EMBEDDING_MODEL: text-embedding-3-small
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: uv run awc-docs-pipeline
 
       - name: Post the report
