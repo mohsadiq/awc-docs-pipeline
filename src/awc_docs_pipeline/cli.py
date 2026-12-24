@@ -6,9 +6,10 @@ from datetime import UTC, datetime
 
 import chromadb.errors
 import ollama
+import openai
 
 from awc_docs_pipeline.config import Config
-from awc_docs_pipeline.embedding import ollama_embedder
+from awc_docs_pipeline.embedding import Embed, ollama_embedder, openai_embedder
 from awc_docs_pipeline.index import DamagedIndexError
 from awc_docs_pipeline.manifest import IndexSettings
 from awc_docs_pipeline.report import report_failure, report_result, to_markdown, write_report
@@ -21,10 +22,17 @@ EXPECTED_ERRORS = (
     OSError,  # includes ConnectionError, when Ollama isn't running
     ValueError,
     ollama.ResponseError,
+    openai.OpenAIError,
     sqlite3.Error,
     chromadb.errors.ChromaError,
     DamagedIndexError,
 )
+
+
+def _embedder(config: Config) -> Embed:
+    if config.embedding_provider == "openai":
+        return openai_embedder(config.embedding_model, config.openai_api_key.get_secret_value())
+    return ollama_embedder(config.embedding_model, config.ollama_base_url)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -48,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
             data_dir=config.data_dir,
             index_dir=config.chroma_dir,
             settings=IndexSettings(embedding_model=config.embedding_model),
-            embed=ollama_embedder(config.embedding_model, config.ollama_base_url),
+            embed=_embedder(config),
             questions_file=config.questions_file,
             min_hit_rate=config.min_hit_rate,
         )

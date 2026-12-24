@@ -105,6 +105,10 @@ class Manifest:
         saved = self._get_meta("index_settings")
         return saved is not None and json.loads(saved) == asdict(settings)
 
+    def embedding_model(self) -> str | None:
+        saved = self._get_meta("index_settings")
+        return json.loads(saved)["embedding_model"] if saved else None
+
     def save_settings(self, settings: IndexSettings) -> None:
         self._set_meta("index_settings", json.dumps(asdict(settings)))
 

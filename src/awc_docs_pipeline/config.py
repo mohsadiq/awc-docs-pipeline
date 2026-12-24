@@ -1,6 +1,7 @@
 from pathlib import Path
+from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,8 +14,10 @@ class Config(BaseSettings):
     chroma_dir: Path = Path(".chroma")
     reports_dir: Path = Path("reports")
 
-    ollama_base_url: str = "http://localhost:11434"
+    embedding_provider: Literal["ollama", "openai"] = "ollama"
     embedding_model: str = "nomic-embed-text"
+    ollama_base_url: str = "http://localhost:11434"
+    openai_api_key: SecretStr = SecretStr("")
 
     # Leave blank to publish without a retrieval check.
     questions_file: Path | None = Path("evals/retrieval.jsonl")

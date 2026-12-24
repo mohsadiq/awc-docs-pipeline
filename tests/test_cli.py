@@ -5,6 +5,7 @@ import json
 import pytest
 
 from awc_docs_pipeline import cli
+from awc_docs_pipeline.index import index_embedding_model
 
 
 @pytest.fixture
@@ -117,6 +118,39 @@ def test_unavailable_ollama_fails_with_a_report(run_cli, monkeypatch):
     assert report["outcome"] == "failed"
     assert report["error"] == "ConnectionError: Ollama is not running"
     assert "Ollama is not running" in markdown
+
+
+def test_openai_is_used_when_selected(ws, run_cli, monkeypatch):
+    run_cli()
+    used = []
+
+    def fake_openai(model, api_key):
+        used.append((model, api_key))
+        return ws.embed
+
+    monkeypatch.setattr(cli, "openai_embedder", fake_openai)
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "openai")
+    monkeypatch.setenv("EMBEDDING_MODEL", "text-embedding-3-small")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+
+    code, report, _ = run_cli()
+
+    assert code == 0
+    assert used == [("text-embedding-3-small", "sk-test")]
+    assert report["reprocessed"] == 2
+    assert index_embedding_model(ws.live) == "text-embedding-3-small"
+
+
+def test_openai_without_a_key_keeps_the_live_index(ws, run_cli, monkeypatch):
+    run_cli()
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+
+    code, report, _ = run_cli()
+
+    assert code == cli.EXIT_ERROR
+    assert "OPENAI_API_KEY is empty" in report["error"]
+    assert index_embedding_model(ws.live) == "nomic-embed-text"
 
 
 @pytest.mark.parametrize("name", ["manifest.sqlite", "chroma.sqlite3"])
