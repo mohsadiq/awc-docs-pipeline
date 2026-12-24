@@ -40,6 +40,10 @@ jobs:
 
       - name: Run the pipeline
         id: pipeline
+        env:
+          EMBEDDING_PROVIDER: openai
+          EMBEDDING_MODEL: text-embedding-3-small
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: uv run awc-docs-pipeline
 
       - name: Post the report

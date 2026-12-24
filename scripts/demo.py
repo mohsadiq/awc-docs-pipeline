@@ -1,7 +1,8 @@
 """Show the pipeline's behaviour in four runs, on a temporary copy of the data.
 
 Run: uv run python scripts/demo.py
-Needs Ollama with nomic-embed-text. Exits with an error if a run doesn't end as expected.
+Needs Ollama with nomic-embed-text, or the OpenAI settings in .env.example.
+Exits with an error if a run doesn't end as expected.
 """
 
 import argparse
